@@ -12,7 +12,9 @@ export default function SerieList ({ series }){
     return (
         <ul>
             {series.map((item) => (
-                <li key={item.id}>{item.title}</li>
+                <li key={item.id}>
+                    {item.title}
+                </li>
             ))}
         </ul>
     )
