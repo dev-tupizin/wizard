@@ -9,38 +9,38 @@ import toast from "react-hot-toast";
 
 export default function ReadByIdPage() {
   const { id } = useParams();
-  const [serie, setSerie] = useState(null);
+  const [harry, setHarry] = useState(null);
   const [loading, setLoading] = useState(true);
   const [editOpen, setEditOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    async function buscarSerie() {
+    async function buscarHarry() {
       try {
-        const response = await axios.get(`/api/series/${id}`);
-        setSerie(response.data);
+        const response = await axios.get(`/api/harry/${id}`);
+        setHarry(response.data);
       } catch (error) {
-        toast.error("Série não encontrada.", { id: "read-id" });
+        toast.error("Bruxo não encontrada.", { id: "read-id" });
         console.error(error);
       } finally {
         setLoading(false);
       }
     }
 
-    buscarSerie();
+    buscarHarry();
   }, [id]);
 
   const handleUpdate = async (values) => {
     setSaving(true);
 
     try {
-      await axios.put(`/api/series/${id}`, values);
-      setSerie({ ...serie, ...values });
+      await axios.put(`/api/harry/${id}`, values);
+      setHarry({ ...harry, ...values });
       setEditOpen(false);
-      toast.success("Série atualizada com sucesso.", { id: "update-success" });
+      toast.success("Bruxo atualizado com sucesso.", { id: "update-success" });
     } catch (error) {
-      toast.error("Erro ao atualizar série.", { id: "update-error" });
+      toast.error("Erro ao atualizar bruxo.", { id: "update-error" });
       console.error(error);
     } finally {
       setSaving(false);
@@ -51,11 +51,11 @@ export default function ReadByIdPage() {
     setDeleting(true);
 
     try {
-      await axios.delete(`/api/series/${id}`);
-      setSerie(null);
-      toast.success("Série deletada com sucesso.", { id: "delete-success" });
+      await axios.delete(`/api/harry/${id}`);
+      setHarry(null);
+      toast.success("Bruxo deletado com sucesso.", { id: "delete-success" });
     } catch (error) {
-      toast.error("Erro ao deletar série.", { id: "delete-error" });
+      toast.error("Erro ao deletar bruxo.", { id: "delete-error" });
       console.error(error);
     } finally {
       setDeleting(false);
@@ -64,29 +64,28 @@ export default function ReadByIdPage() {
 
   return (
     <main>
-      <h2>Get By Id - read{serie && `: - ${serie.title}`}</h2>
-      <p>
-        O navegador busca, edita e exclui pelo /api/series/[id] (nosso
-        route.js); o servidor fala com a API usando a api-key privada.
-      </p>
-
-      <p>
-        Abra o DevTools - Network: aparece a série (GET/PUT/DELETE), sem
-        x-api-key.
-      </p>
+      <h2>Get By Id - read{harry && `: - ${harry.title}`}</h2>
 
       {loading ? (
         <div className="skeleton">
           <Skeleton active />
         </div>
       ) : (
-        serie && (
+        harry && (
           <>
-            <Card title={serie.title}>
-              <p>Gênero: {serie.genero}</p>
-              <p>Plataforma: {serie.plataforma}</p>
-              <p>Temporadas: {serie.numero_temporadas}</p>
-              <p>Ano do lançamento: {serie.ano_lancamento}</p>
+            <Card title={harry.name}>
+              <p>Espécie: {harry.species}</p>
+              <p>Gênero: {harry.gender}</p>
+              <p>Casa: {harry.house}</p>
+              <p>Data de nascimento: {harry.dateOfBirth}</p>
+              <p>Ano de nascimento: {harry.yearOfBirth}</p>
+              <p>É bruxo? {harry.wizard ? "Sim" : "Não"}</p>
+              <p>Linhagem: {harry.ancestry}</p>
+              <p>Cor dos olhos: {harry.eyeColour}</p>
+              <p>Cor do cabelo: {harry.hairColour}</p>
+              <p>Patrono: {harry.patronus}</p>
+              <p>Ator: {harry.actor}</p>
+              <p>Está vivo? {harry.alive ? "Sim" : "Não"}</p>
             </Card>
 
             <div className="actions">
@@ -94,7 +93,7 @@ export default function ReadByIdPage() {
                 Editar
               </Button>
               <Popconfirm
-                title="Excluir série?"
+                title="Excluir bruxo?"
                 description="Esta ação não pode ser desfeita."
                 onConfirm={handleDelete}
                 okButtonProps={{ loading: deleting }}
@@ -107,7 +106,7 @@ export default function ReadByIdPage() {
 
             <FormModal
               openModal={editOpen}
-              serie={serie}
+              harry={harry}
               confirmLoading={saving}
               onSubmit={handleUpdate}
               onCancel={() => setEditOpen(false)}

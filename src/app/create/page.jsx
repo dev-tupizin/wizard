@@ -13,11 +13,11 @@ export default function CreatePage() {
     const handleSubmit = async (values) => {
         setLoading(true);
         try {
-            await axios.post('/api/series', values);
+            await axios.post('/api/harry', values);
             setOpenModal(false);
-            toast.success('Série criada!', {id: 'create' });
+            toast.success('Bruxo criado!', {id: 'create' });
         } catch (error) {
-            toast.error('Erro ao criar série!', {id: 'create' });
+            toast.error('Erro ao criar bruxo!', {id: 'create' });
             console.error(error);
         } finally {
             setLoading(false);
@@ -27,12 +27,10 @@ export default function CreatePage() {
     return (
         <main>
             <h2>Post - Create</h2>
-            <p> O navegador envia o formulário (modal) para /api/series (nosso route.js); o servidor
-                Cria série na API com api-key privada.
+            <p> O navegador envia o formulário (modal) para /api/harry (nosso route.js); o servidor
                 </p>
-                  <p>Abra o DevTools → Network → series → Payload: os dados enviados, sem x-api-key.</p>
                   <Button type="primary" onClick={() => setOpenModal(true)}>
-                    Nova série
+                    Novo bruxo
                 </Button>
                 
                 <FormModal

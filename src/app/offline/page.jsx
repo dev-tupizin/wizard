@@ -3,11 +3,11 @@
 import {useEffect, useState} from 'react';
 
 export default function OfflinePage() {
-    const [series, setSeries] = useState([]);
+    const [harry, setHarry] = useState([]);
 
     useEffect(() => {
-        const storedSeries = sessionStorage.getItem('series');
-        setSeries(storedSeries ? JSON.parse(storedSeries) : []);
+        const storedHarry = sessionStorage.getItem('bruxos');
+        setHarry(storedHarry ? JSON.parse(storedHarry) : []);
     }, []);
 
     return (
@@ -15,7 +15,7 @@ export default function OfflinePage() {
             <h2>GET - Offline</h2>
             <p>SessionStorage e nunca chama(fetch/axios) a API.</p>
             <ul>
-                {series.map((item) => (
+                {harry.map((item) => (
                     <li key={item.id}>{item.title}</li>
                 ))}
             </ul>

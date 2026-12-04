@@ -11,7 +11,7 @@ export default function ConfirmDelete({openModal, serie, confirmLoading, onConfi
             onCancel={onCancel}
             footer={null}
             destroyOnHidden>
-            <p>Tem certeza que deseja excluir a série <strong>{serie?.title}</strong>?</p>
+            <p>Tem certeza que deseja excluir o bruxo <strong>{serie?.title}</strong>?</p>
             <Button danger type="primary" loading={confirmLoading} onClick={onConfirm}>
                 Excluir
             </Button>

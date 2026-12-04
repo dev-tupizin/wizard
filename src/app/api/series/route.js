@@ -1,37 +1,34 @@
+
 import axios from 'axios';
 import { NextResponse } from 'next/server';
 
-export async function GET(req) {
-    const { searchParams } = new URL(req.url);
-
+export async function GET() {
     try {
-        const resp = await axios.get(process.env.API_URL_SERIES, {
-            params: Object.fromEntries(searchParams),
-            headers: { 'x-api-key': process.env.API_KEY },
-        });
+        const url = process.env.API_URL_HARRY;
+
+        console.log('URL utilizada:', url);
+
+        if (!url) {
+            throw new Error('API_URL_HARRY não está configurada');
+        }
+
+        const resp = await axios.get(url);
+
+        console.log('Status da API externa:', resp.status);
+
         return NextResponse.json(resp.data);
+
     } catch (error) {
-        const status = error.response?.status || 500;
-        const data = error.response?.data || { message: 'Erro ao buscar as séries.'};
-        
-        return NextResponse.json(data, { status });
-    }
-}
+        console.error('ERRO NA API:', error.message);
+        console.error('STATUS:', error.response?.status);
+        console.error('RESPOSTA:', error.response?.data);
 
-export async function POST(req) {
-    const body = await req.json();
-
-    try {
-        const response = await axios.post(process.env.API_URL_SERIES, body, {
-            headers: { 'x-api-key': process.env.API_KEY},
-        });
-
-        return NextResponse.json(response.data);
-    } catch (error) {
-        const status = 500;
-        const data = {error: 'Erro ao criar série.'};
-
-        return NextResponse.json(data, {status});
-        
+        return NextResponse.json(
+            {
+                message: error.message,
+                status: error.response?.status || 500
+            },
+            { status: error.response?.status || 500 }
+        );
     }
 }

@@ -25,7 +25,7 @@ export default function Header() {
                 <div>
                     <h2>NextJS16 App Router</h2>
                     <p>
-                        API Codeverse sobre <span>SÉRIES</span> - URL:{' '}
+                        API Codeverse sobre <span>HARRY</span> - URL:{' '}
                         <a href={process.env.NEXT_PUBLIC_API_URL} className={styles.verb}>
                             {process.env.NEXT_PUBLIC_API_URL}
                         </a>

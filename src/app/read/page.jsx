@@ -1,4 +1,4 @@
-import SeriesList from '@/components/SeriesListLinkSSR';
+import HarryList from '@/components/HarryListLinkSSR';
 import { Skeleton } from 'antd';
 import { Suspense } from 'react';
 
@@ -6,9 +6,6 @@ export default function page() {
     return (
         <main>
             <h2>Get - Read</h2>
-            <p>O servidor chama a API com api-key privada; o Skeleton aparece até que as séries
-                cheguem usando a tg nativa do React (Suspense).
-            </p>
             <p>
                 Abra o Devtools - Network: a chamada à API não aparece. Clique numa série para buscá-la pelo ID.
             </p>
@@ -18,7 +15,7 @@ export default function page() {
                         <Skeleton active />
                     </div>
                 }>
-                <SeriesList />
+                <HarryList />
             </Suspense>
         </main>
     );

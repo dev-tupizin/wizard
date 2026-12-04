@@ -7,29 +7,29 @@ import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 
 export default function ReadPage() {
-    const [series, setSeries] = useState([]);
+    const [harry, setHarry] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        async function buscarSeries() {
+        async function buscarHarry() {
             try {
-                const resp = await axios.get('/api/series?limit=50');
-                setSeries(resp.data.data);
-                toast.success('Séries carregadas!', {id: 'read' });
+                const resp = await axios.get('/api/harry?limit=50');
+                setHarry(resp.data.data);
+                toast.success('Bruxos carregados!', {id: 'read' });
             } catch (error) {
-                toast.error('Erro ao buscar séries', {id: 'read' });
+                toast.error('Erro ao buscar bruxos', {id: 'read' });
             } finally {
                 setLoading(false);
             }
         }
 
-        buscarSeries();
+        buscarHarry();
     }, []);
 
     return (
         <main>
             <h2>Read</h2>
-            <p>Buscando séries via /api/series (nossa API route.js), que fala com a Codeverse direto do servidor.</p>
+            <p>Buscando bruxos via /api/harry (nossa API route.js), que fala com a Codeverse direto do servidor.</p>
            
            {loading ? (
                 <div className={"skeleton"}>
@@ -37,7 +37,7 @@ export default function ReadPage() {
                 </div>
             ) : (
                 <ul>
-                    {series.map((item) => (
+                    {harry.map((item) => (
                         <li key={item.id}>{item.title}</li>
                     ))}
                 </ul>
